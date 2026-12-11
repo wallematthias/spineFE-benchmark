@@ -13,16 +13,14 @@ Figure 1: Study Overview
 
 ## Correction to the 2025 benchmark
 
-The original Ogo workflow assigned most material IDs the properties of the next density bin and
-constrained the inferior surface only in Z. The patch below fixes the material indexing and constrains
-the inferior surface in X, Y, and Z, as specified in the manuscript.
+Ogo fixed a material indexing bug on June 23, 2026. On July 13, 2026, Ogo updated
+the boundary conditions to fix the inferior surface in X, Y, and Z, as specified
+in the manuscript. [Indexing fix](https://github.com/Bonelab/Ogo/commit/51513dd) ·
+[Boundary condition fix](https://github.com/Bonelab/Ogo/commit/82d613c)
 
-[Corrected Appendix A (CSV)](results/verse19fem_AppendixA_corrected.csv) contains the rerun results.
-The linear reaction is reported at an equivalent displacement of 0.2 mm. The nonlinear failure load
-is the reaction at 2.0 mm. Relative to the published values, median reaction forces decreased by
-7.62% across 1,194 linear models and by 13.26% across 160 nonlinear models. One L5 model was
-excluded because it had no inferior support nodes. With the original settings, five of the selected
-archived nonlinear models differed from their published forces by more than 0.1%.
+With both corrections, the median linear reaction force decreased by 7.62% across
+1,194 models relative to the published results.
+[Corrected Appendix A (CSV)](results/verse19fem_AppendixA_corrected.csv)
 
 ## Directory Structure
 
