@@ -69,7 +69,7 @@ To generate FE models with the benchmark correction:
 1. Clone the repository:
 
 ```bash
-git clone --branch correction/vertebral-fe-minimal https://github.com/wallematthias/spineFE-benchmark.git
+git clone --branch correction/2026-12-11 https://github.com/wallematthias/spineFE-benchmark.git
 cd spineFE-benchmark
 ```
 
