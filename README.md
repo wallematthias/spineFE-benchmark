@@ -11,6 +11,19 @@ This repository provides the code, data structure, and usage instructions for be
 
 Figure 1: Study Overview
 
+## Correction to the 2025 benchmark
+
+The original Ogo workflow assigned most material IDs the properties of the next density bin and
+constrained the inferior surface only in Z. The patch below fixes the material indexing and constrains
+the inferior surface in X, Y, and Z, as specified in the manuscript.
+
+[Corrected Appendix A (CSV)](results/verse19fem_AppendixA_corrected.csv) contains the rerun results.
+The linear reaction is reported at an equivalent displacement of 0.2 mm. The nonlinear failure load
+is the reaction at 2.0 mm. Relative to the published values, median reaction forces decreased by
+7.62% across 1,194 linear models and by 13.26% across 160 nonlinear models. One L5 model was
+excluded because it had no inferior support nodes. With the original settings, five of the selected
+archived nonlinear models differed from their published forces by more than 0.1%.
+
 ## Directory Structure
 
 ```
@@ -53,12 +66,12 @@ The full dataset of cropped NIfTI files must be downloaded from OSF [insert link
 
 ## Getting Started
 
-To run the notebooks and replicate the results:
+To generate FE models with the benchmark correction:
 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/Bonelab/spineFE-benchmark.git
+git clone --branch correction/vertebral-fe-minimal https://github.com/wallematthias/spineFE-benchmark.git
 cd spineFE-benchmark
 ```
 
@@ -66,13 +79,16 @@ cd spineFE-benchmark
 
 ```bash
 conda env create -f environment.yml
-conda activate spineFE
+conda activate spinFE
 ```
 
-3. Install the required package:
+3. Install the archived Ogo revision with the benchmark patch.
 
 ```bash
-pip install git+https://github.com/Bonelab/Ogo.git
+git clone https://github.com/Bonelab/Ogo.git
+git -C Ogo checkout --detach 0838d573892a8e156f8fb993d493d5efc28b4a62
+git -C Ogo apply ../correction/ogo-benchmark.patch
+python -m pip install --no-deps -e ./Ogo
 ```
 
 ## Notebooks Overview
