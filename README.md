@@ -13,14 +13,14 @@ Figure 1: Study Overview
 
 ## Correction to the 2025 benchmark
 
-Ogo fixed a material indexing bug on June 23, 2026. On July 13, 2026, Ogo updated
-the boundary conditions to fix the inferior surface in X, Y, and Z, as specified
-in the manuscript. [Indexing fix](https://github.com/Bonelab/Ogo/commit/51513dd) ·
+We corrected a material indexing error in Ogo on June 23, 2026. On July 13, 2026,
+we updated the boundary conditions to fix the inferior surface in X, Y, and Z,
+as specified in the manuscript. [Indexing fix](https://github.com/Bonelab/Ogo/commit/51513dd) ·
 [Boundary condition fix](https://github.com/Bonelab/Ogo/commit/82d613c)
 
 With both corrections, the median linear reaction force decreased by 7.62% across
 1,194 models relative to the published results.
-[Corrected Appendix A (CSV)](results/verse19fem_AppendixA_corrected.csv)
+[Corrected Appendix A (CSV, December 11, 2026)](results/verse19fem_AppendixA_corrected_2026-12-11.csv)
 
 ## Directory Structure
 
